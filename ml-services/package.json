@@ -1,0 +1,42 @@
+{
+  "name": "ancensus-ml-services",
+  "version": "1.0.0",
+  "description": "AI/ML services for Ancensus genealogy platform",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py",
+    "dev": "python -m flask run --debug",
+    "install-deps": "pip install -r requirements.txt",
+    "test": "python -m pytest tests/",
+    "lint": "flake8 .",
+    "format": "black ."
+  },
+  "keywords": [
+    "ai",
+    "machine-learning",
+    "genealogy",
+    "ancestry",
+    "nlp",
+    "deep-learning"
+  ],
+  "author": "Ancensus Team",
+  "license": "MIT",
+  "dependencies": {
+    "flask": "^2.3.0",
+    "tensorflow": "^2.13.0",
+    "scikit-learn": "^1.3.0",
+    "pandas": "^2.0.0",
+    "numpy": "^1.24.0",
+    "nltk": "^3.8.0",
+    "spacy": "^3.6.0",
+    "opencv-python": "^4.8.0",
+    "pytesseract": "^0.3.10",
+    "transformers": "^4.30.0",
+    "torch": "^2.0.0"
+  },
+  "devDependencies": {
+    "pytest": "^7.4.0",
+    "flake8": "^6.0.0",
+    "black": "^23.7.0"
+  }
+}

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Ancensus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --minty-green: #98FF98;
+            --frosty-green: #A8E6CF;
+            --smoggy-green: #7D9A6D;
+            --misty-green: #B2E0D4;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .nav-button {
+            background-color: var(--smoggy-green);
+        }
+        
+        .nav-button:hover {
+            background-color: var(--frosty-green);
+        }
+        
+        .admin-card {
+            border-left: 4px solid #dc2626;
+        }
+        
+        .data-table {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-red-800 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-1">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1862a033-89a4-49e4-a93a-7d46419d08ca.png" alt="Ancensus logo" class="h-12 w-auto">
+                <span class="text-2xl font-bold text-white">Ancensus Admin</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#users" class="text-white hover:text-red-200">Users</a>
+                <a href="#analytics" class="text-white hover:text-red-200">Analytics</a>
+                <a href="#exports" class="text-white hover:text-red-200">Data Export</a>
+                <a href="#settings" class="text-white hover:text-red-200">Settings</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-white">Admin Panel</span>
+                <a href="Ancensus0.1.html" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-md text-white font-medium">Exit Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-red-50 to-pink-50 py-8">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Admin Dashboard</h1>
+            <p class="text-gray-600">Manage users, export data, and monitor system analytics</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-blue-500">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-users text-2xl text-blue-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-500">Total Users</p>
+                        <p class="text-2xl font-semibold text-gray-900" id="totalUsers">1,247</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-green-500">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-user-plus text-2xl text-green-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-500">New Registrations</p>
+                        <p class="text-2xl font-semibold text-gray-900" id="newUsers">23</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-purple-500">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-dna text-2xl text-purple-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-500">DNA Tests</p>
+                        <p class="text-2xl font-semibold text-gray-900" id="dnaTests">456</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-orange-500">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-tree text-2xl text-orange-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-500">Family Trees</p>
+                        <p class="text-2xl font-semibold text-gray-900" id="familyTrees">892</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Export Section -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Database Export</h2>
+                <div class="flex items-center space-x-4">
+                    <select id="exportFormat" class="border border-gray-300 rounded-md px-3 py-2">
+                        <option value="excel">Excel (.xlsx)</option>
+                        <option value="csv">CSV (.csv)</option>
+                        <option value="json">JSON (.json)</option>
+                    </select>
+                    <button id="refreshData" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">
+                        <i class="fas fa-sync-alt mr-2"></i>Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Export Options -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <button id="exportUsers" class="admin-card bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow text-left">
+                    <div class="text-blue-600 text-2xl mb-2">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Export Users</h3>
+                    <p class="text-sm text-gray-600">All user registration data</p>
+                </button>
+
+                <button id="exportFamilyTrees" class="admin-card bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow text-left">
+                    <div class="text-green-600 text-2xl mb-2">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Export Family Trees</h3>
+                    <p class="text-sm text-gray-600">Family tree structures</p>
+                </button>
+
+                <button id="exportDNA" class="admin-card bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow text-left">
+                    <div class="text-purple-600 text-2xl mb-2">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Export DNA Data</h3>
+                    <p class="text-sm text-gray-600">DNA test results & matches</p>
+                </button>
+
+                <button id="exportStories" class="admin-card bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow text-left">
+                    <div class="text-orange-600 text-2xl mb-2">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900">Export Stories</h3>
+                    <p class="text-sm text-gray-600">Family stories & memories</p>
+                </button>
+            </div>
+
+            <!-- Bulk Export -->
+            <div class="border-t pt-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Bulk Export Options</h3>
+                <div class="flex flex-wrap gap-4">
+                    <button id="exportAll" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-md font-semibold">
+                        <i class="fas fa-download mr-2"></i>Export All Data
+                    </button>
+                    <button id="exportFiltered" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md">
+                        <i class="fas fa-filter mr-2"></i>Export Filtered Data
+                    </button>
+                    <button id="scheduleExport" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-md">
+                        <i class="fas fa-clock mr-2"></i>Schedule Export
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Data Table -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">User Database</h2>
+                <div class="flex items-center space-x-4">
+                    <input type="text" id="searchUsers" placeholder="Search users..." 
+                           class="border border-gray-300 rounded-md px-3 py-2">
+                    <select id="filterUsers" class="border border-gray-300 rounded-md px-3 py-2">
+                        <option value="all">All Users</option>
+                        <option value="active">Active Users</option>
+                        <option value="new">New Users</option>
+                        <option value="premium">Premium Users</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-50 sticky top-0">
+                        <tr>
+                            <th class="px-6 py-3">User ID</th>
+                            <th class="px-6 py-3">Name</th>
+                            <th class="px-6 py-3">Email</th>
+                            <th class="px-6 py-3">Phone</th>
+                            <th class="px-6 py-3">Region</th>
+                            <th class="px-6 py-3">Registration Date</th>
+                            <th class="px-6 py-3">Status</th>
+                            <th class="px-6 py-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <!-- User data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Registration Trends</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Today</span>
+                        <span class="font-semibold">12 new users</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">This Week</span>
+                        <span class="font-semibold">89 new users</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">This Month</span>
+                        <span class="font-semibold">342 new users</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Growth Rate</span>
+                        <span class="font-semibold text-green-600">+15.3%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">System Status</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Database Status</span>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Online</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Last Backup</span>
+                        <span class="text-sm">2 hours ago</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Storage Used</span>
+                        <span class="text-sm">2.3 GB / 10 GB</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Active Sessions</span>
+                        <span class="text-sm">156 users</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample user data (in real app, this would come from database)
+            const sampleUsers = [
+                {
+                    id: 'USR001',
+                    name: 'Rajesh Kumar',
+                    email: 'rajesh.kumar@email.com',
+                    phone: '+91-9876543210',
+                    region: 'North India',
+                    registrationDate: '2024-01-15',
+                    status: 'Active'
+                },
+                {
+                    id: 'USR002',
+                    name: 'Priya Sharma',
+                    email: 'priya.sharma@email.com',
+                    phone: '+91-9876543211',
+                    region: 'South India',
+                    registrationDate: '2024-01-16',
+                    status: 'Active'
+                },
+                {
+                    id: 'USR003',
+                    name: 'Amit Singh',
+                    email: 'amit.singh@email.com',
+                    phone: '+91-9876543212',
+                    region: 'West India',
+                    registrationDate: '2024-01-17',
+                    status: 'Premium'
+                },
+                {
+                    id: 'USR004',
+                    name: 'Meera Patel',
+                    email: 'meera.patel@email.com',
+                    phone: '+91-9876543213',
+                    region: 'Central India',
+                    registrationDate: '2024-01-18',
+                    status: 'Active'
+                },
+                {
+                    id: 'USR005',
+                    name: 'Suresh Iyer',
+                    email: 'suresh.iyer@email.com',
+                    phone: '+91-9876543214',
+                    region: 'South India',
+                    registrationDate: '2024-01-19',
+                    status: 'New'
+                }
+            ];
+
+            // Populate user table
+            function populateUserTable(users = sampleUsers) {
+                const tbody = document.getElementById('userTableBody');
+                tbody.innerHTML = users.map(user => `
+                    <tr class="bg-white border-b hover:bg-gray-50">
+                        <td class="px-6 py-4 font-medium text-gray-900">${user.id}</td>
+                        <td class="px-6 py-4">${user.name}</td>
+                        <td class="px-6 py-4">${user.email}</td>
+                        <td class="px-6 py-4">${user.phone}</td>
+                        <td class="px-6 py-4">${user.region}</td>
+                        <td class="px-6 py-4">${user.registrationDate}</td>
+                        <td class="px-6 py-4">
+                            <span class="bg-${user.status === 'Active' ? 'green' : user.status === 'Premium' ? 'blue' : 'yellow'}-100 text-${user.status === 'Active' ? 'green' : user.status === 'Premium' ? 'blue' : 'yellow'}-800 px-2 py-1 rounded text-xs">
+                                ${user.status}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <button class="text-blue-600 hover:text-blue-800 mr-2">View</button>
+                            <button class="text-red-600 hover:text-red-800">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // Initialize table
+            populateUserTable();
+
+            // Export functions
+            function exportToExcel(data, filename) {
+                const ws = XLSX.utils.json_to_sheet(data);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Data');
+                XLSX.writeFile(wb, `${filename}.xlsx`);
+            }
+
+            function exportToCSV(data, filename) {
+                const csv = [
+                    Object.keys(data[0]).join(','),
+                    ...data.map(row => Object.values(row).join(','))
+                ].join('\n');
+                
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${filename}.csv`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+            }
+
+            function exportToJSON(data, filename) {
+                const json = JSON.stringify(data, null, 2);
+                const blob = new Blob([json], { type: 'application/json' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${filename}.json`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+            }
+
+            // Export event listeners
+            document.getElementById('exportUsers').addEventListener('click', () => {
+                const format = document.getElementById('exportFormat').value;
+                const filename = `ancensus_users_${new Date().toISOString().split('T')[0]}`;
+                
+                switch(format) {
+                    case 'excel':
+                        exportToExcel(sampleUsers, filename);
+                        break;
+                    case 'csv':
+                        exportToCSV(sampleUsers, filename);
+                        break;
+                    case 'json':
+                        exportToJSON(sampleUsers, filename);
+                        break;
+                }
+                
+                alert(`User data exported successfully as ${format.toUpperCase()}!`);
+            });
+
+            document.getElementById('exportFamilyTrees').addEventListener('click', () => {
+                const familyTreeData = [
+                    { userId: 'USR001', treeName: 'Kumar Family Tree', members: 24, created: '2024-01-15' },
+                    { userId: 'USR002', treeName: 'Sharma Family Tree', members: 18, created: '2024-01-16' },
+                    { userId: 'USR003', treeName: 'Singh Family Tree', members: 32, created: '2024-01-17' }
+                ];
+                
+                const format = document.getElementById('exportFormat').value;
+                const filename = `ancensus_family_trees_${new Date().toISOString().split('T')[0]}`;
+                
+                switch(format) {
+                    case 'excel':
+                        exportToExcel(familyTreeData, filename);
+                        break;
+                    case 'csv':
+                        exportToCSV(familyTreeData, filename);
+                        break;
+                    case 'json':
+                        exportToJSON(familyTreeData, filename);
+                        break;
+                }
+                
+                alert(`Family tree data exported successfully as ${format.toUpperCase()}!`);
+            });
+
+            document.getElementById('exportDNA').addEventListener('click', () => {
+                const dnaData = [
+                    { userId: 'USR001', testId: 'DNA001', ethnicity: 'North Indian 45%, South Indian 30%', matches: 89 },
+                    { userId: 'USR003', testId: 'DNA002', ethnicity: 'West Indian 60%, Central Asian 25%', matches: 67 }
+                ];
+                
+                const format = document.getElementById('exportFormat').value;
+                const filename = `ancensus_dna_data_${new Date().toISOString().split('T')[0]}`;
+                
+                switch(format) {
+                    case 'excel':
+                        exportToExcel(dnaData, filename);
+                        break;
+                    case 'csv':
+                        exportToCSV(dnaData, filename);
+                        break;
+                    case 'json':
+                        exportToJSON(dnaData, filename);
+                        break;
+                }
+                
+                alert(`DNA data exported successfully as ${format.toUpperCase()}!`);
+            });
+
+            document.getElementById('exportStories').addEventListener('click', () => {
+                const storiesData = [
+                    { userId: 'USR001', storyTitle: 'Grandfather\'s Journey', category: 'Migration', views: 234 },
+                    { userId: 'USR002', storyTitle: 'Grandmother\'s Recipes', category: 'Traditions', views: 189 }
+                ];
+                
+                const format = document.getElementById('exportFormat').value;
+                const filename = `ancensus_stories_${new Date().toISOString().split('T')[0]}`;
+                
+                switch(format) {
+                    case 'excel':
+                        exportToExcel(storiesData, filename);
+                        break;
+                    case 'csv':
+                        exportToCSV(storiesData, filename);
+                        break;
+                    case 'json':
+                        exportToJSON(storiesData, filename);
+                        break;
+                }
+                
+                alert(`Stories data exported successfully as ${format.toUpperCase()}!`);
+            });
+
+            document.getElementById('exportAll').addEventListener('click', () => {
+                const format = document.getElementById('exportFormat').value;
+                const timestamp = new Date().toISOString().split('T')[0];
+                
+                // Create comprehensive data export
+                const allData = {
+                    users: sampleUsers,
+                    familyTrees: [
+                        { userId: 'USR001', treeName: 'Kumar Family Tree', members: 24, created: '2024-01-15' },
+                        { userId: 'USR002', treeName: 'Sharma Family Tree', members: 18, created: '2024-01-16' }
+                    ],
+                    dnaData: [
+                        { userId: 'USR001', testId: 'DNA001', ethnicity: 'North Indian 45%, South Indian 30%', matches: 89 }
+                    ],
+                    stories: [
+                        { userId: 'USR001', storyTitle: 'Grandfather\'s Journey', category: 'Migration', views: 234 }
+                    ]
+                };
+                
+                if (format === 'excel') {
+                    const wb = XLSX.utils.book_new();
+                    
+                    // Add each data type as a separate sheet
+                    Object.keys(allData).forEach(key => {
+                        const ws = XLSX.utils.json_to_sheet(allData[key]);
+                        XLSX.utils.book_append_sheet(wb, ws, key.charAt(0).toUpperCase() + key.slice(1));
+                    });
+                    
+                    XLSX.writeFile(wb, `ancensus_complete_database_${timestamp}.xlsx`);
+                } else {
+                    exportToJSON(allData, `ancensus_complete_database_${timestamp}`);
+                }
+                
+                alert(`Complete database exported successfully as ${format.toUpperCase()}!`);
+            });
+
+            // Search and filter functionality
+            document.getElementById('searchUsers').addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const filteredUsers = sampleUsers.filter(user => 
+                    user.name.toLowerCase().includes(searchTerm) ||
+                    user.email.toLowerCase().includes(searchTerm) ||
+                    user.phone.includes(searchTerm)
+                );
+                populateUserTable(filteredUsers);
+            });
+
+            document.getElementById('filterUsers').addEventListener('change', (e) => {
+                const filterValue = e.target.value;
+                let filteredUsers = sampleUsers;
+                
+                if (filterValue !== 'all') {
+                    filteredUsers = sampleUsers.filter(user => 
+                        user.status.toLowerCase() === filterValue
+                    );
+                }
+                
+                populateUserTable(filteredUsers);
+            });
+
+            // Refresh data
+            document.getElementById('refreshData').addEventListener('click', () => {
+                // Simulate data refresh
+                alert('Data refreshed successfully!\n\nLatest statistics:\n• Total Users: 1,247\n• New Registrations: 23\n• DNA Tests: 456\n• Family Trees: 892');
+                
+                // Update stats (simulate real-time data)
+                document.getElementById('totalUsers').textContent = '1,247';
+                document.getElementById('newUsers').textContent = '23';
+                document.getElementById('dnaTests').textContent = '456';
+                document.getElementById('familyTrees').textContent = '892';
+            });
+
+            // Schedule export
+            document.getElementById('scheduleExport').addEventListener('click', () => {
+                alert('Schedule Export:\n\n• Daily exports at 2:00 AM\n• Weekly reports on Sundays\n• Monthly comprehensive reports\n• Custom scheduling available\n• Email notifications included');
+            });
+
+            // Filtered export
+            document.getElementById('exportFiltered').addEventListener('click', () => {
+                alert('Filtered Export Options:\n\n• Export by date range\n• Export by user status\n• Export by region\n• Export by activity level\n• Custom query builder\n• Advanced filtering options');
+            });
+        });
+    </script>
+</body>
+</html>

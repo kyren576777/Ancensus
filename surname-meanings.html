@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surname Meanings - Ancensus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #003366;
+            --medium-blue: #006699;
+            --bright-red: #CC0000;
+            --light-gray: #F0F0F0;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+        
+        .nav-button {
+            background-color: var(--dark-blue);
+        }
+        
+        .nav-button:hover {
+            background-color: var(--medium-blue);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+        }
+        
+        .surname-card {
+            border-left: 4px solid var(--medium-blue);
+        }
+        
+        .surname-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .region-tag {
+            background-color: var(--medium-blue);
+            color: white;
+        }
+        
+        .search-box {
+            border: 2px solid var(--medium-blue);
+        }
+        
+        .search-box:focus {
+            border-color: var(--dark-blue);
+            outline: none;
+        }
+        
+        .alphabet-nav {
+            background-color: var(--medium-blue);
+            color: white;
+        }
+        
+        .alphabet-nav:hover {
+            background-color: var(--dark-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-1">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1862a033-89a4-49e4-a93a-7d46419d08ca.png" alt="Ancensus logo" class="h-12 w-auto">
+                <span class="text-2xl font-bold text-gray-800">Ancensus</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="Ancensus0.1.html" class="text-gray-700 hover:text-blue-700">Home</a>
+                <a href="family-tree.html" class="text-gray-700 hover:text-blue-700">Family Trees</a>
+                <a href="records.html" class="text-gray-700 hover:text-blue-700">Records</a>
+                <a href="dna.html" class="text-gray-700 hover:text-blue-700">DNA</a>
+                <a href="stories.html" class="text-gray-700 hover:text-blue-700">Stories</a>
+                <a href="help.html" class="text-gray-700 hover:text-blue-700">Help</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="dashboard.html" class="text-gray-700 hover:text-blue-700">Dashboard</a>
+                <a href="login.html" class="nav-button px-4 py-2 rounded-md text-white font-medium">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Indian Surname Meanings</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Discover the origins, meanings, and history behind Indian surnames and family names</p>
+            
+            <!-- Search Box -->
+            <div class="max-w-md mx-auto">
+                <div class="relative">
+                    <input type="text" id="surnameSearch" placeholder="Search for a surname..." 
+                           class="search-box w-full px-4 py-3 rounded-lg text-gray-900 placeholder-gray-500">
+                    <button class="absolute right-2 top-2 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-md">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Alphabet Navigation -->
+        <div class="mb-8">
+            <h3 class="text-xl font-bold mb-4">Browse by First Letter</h3>
+            <div class="flex flex-wrap gap-2">
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="A">A</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="B">B</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="C">C</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="D">D</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="G">G</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="J">J</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="K">K</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="M">M</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="P">P</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="R">R</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="S">S</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="T">T</button>
+                <button class="alphabet-nav px-3 py-2 rounded-md font-medium transition-all duration-300" data-letter="V">V</button>
+            </div>
+        </div>
+
+        <!-- Popular Surnames -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Popular Indian Surnames</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="surnameGrid">
+                <!-- Patel -->
+                <div class="surname-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-surname="patel">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Patel</h3>
+                        <span class="region-tag px-3 py-1 rounded-full text-sm font-medium">Gujarat</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">Meaning: Village headman or chief</p>
+                    <p class="text-sm text-gray-500 mb-3">Origin: Gujarati occupational surname</p>
+                    <div class="text-sm text-blue-600">Click to learn more</div>
+                </div>
+
+                <!-- Sharma -->
+                <div class="surname-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-surname="sharma">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Sharma</h3>
+                        <span class="region-tag px-3 py-1 rounded-full text-sm font-medium">North India</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">Meaning: Joy, comfort, happiness</p>
+                    <p class="text-sm text-gray-500 mb-3">Origin: Sanskrit, traditionally Brahmin</p>
+                    <div class="text-sm text-blue-600">Click to learn more</div>
+                </div>
+
+                <!-- Singh -->
+                <div class="surname-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-surname="singh">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Singh</h3>
+                        <span class="region-tag px-3 py-1 rounded-full text-sm font-medium">Punjab</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">Meaning: Lion</p>
+                    <p class="text-sm text-gray-500 mb-3">Origin: Sanskrit, adopted by Sikhs</p>
+                    <div class="text-sm text-blue-600">Click to learn more</div>
+                </div>
+
+                <!-- Kumar -->
+                <div class="surname-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-surname="kumar">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Kumar</h3>
+                        <span class="region-tag px-3 py-1 rounded-full text-sm font-medium">All India</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">Meaning: Prince, young man</p>
+                    <p class="text-sm text-gray-500 mb-3">Origin: Sanskrit, used across India</p>
+                    <div class="text-sm text-blue-600">Click to learn more</div>
+                </div>
+
+                <!-- Gupta -->
+                <div class="surname-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-surname="gupta">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Gupta</h3>
+                        <span class="region-tag px-3 py-1 rounded-full text-sm font-medium">North India</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">Meaning: Protector, guardian</p>
+                    <p class="text-sm text-gray-500 mb-3">Origin: Sanskrit, traditionally merchant class</p>
+                    <div class="text-sm text-blue-600">Click to learn more</div>
+                </div>
+
+                <!-- Reddy -->
+                <div class="surname-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-surname="reddy">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Reddy</h3>
+                        <span class="region-tag px-3 py-1 rounded-full text-sm font-medium">Andhra Pradesh</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">Meaning: Ready, prepared</p>
+                    <p class="text-sm text-gray-500 mb-3">Origin: Telugu, traditionally farming community</p>
+                    <div class="text-sm text-blue-600">Click to learn more</div>
+                </div>
+
+                <!-- Iyer -->
+                <div class="surname-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-surname="iyer">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Iyer</h3>
+                        <span class="region-tag px-3 py-1 rounded-full text-sm font-medium">Tamil Nadu</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">Meaning: Respectful title for Brahmins</p>
+                    <p class="text-sm text-gray-500 mb-3">Origin: Tamil, traditionally priestly class</p>
+                    <div class="text-sm text-blue-600">Click to learn more</div>
+                </div>
+
+                <!-- Khan -->
+                <div class="surname-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-surname="khan">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Khan</h3>
+                        <span class="region-tag px-3 py-1 rounded-full text-sm font-medium">All India</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">Meaning: Leader, ruler</p>
+                    <p class="text-sm text-gray-500 mb-3">Origin: Turkic/Mongolic, used by Muslims</p>
+                    <div class="text-sm text-blue-600">Click to learn more</div>
+                </div>
+
+                <!-- Joshi -->
+                <div class="surname-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-surname="joshi">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Joshi</h3>
+                        <span class="region-tag px-3 py-1 rounded-full text-sm font-medium">Maharashtra</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">Meaning: Astrologer, learned person</p>
+                    <p class="text-sm text-gray-500 mb-3">Origin: Sanskrit, traditionally scholarly class</p>
+                    <div class="text-sm text-blue-600">Click to learn more</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Regional Surnames -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Surnames by Region</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center p-4 border rounded-lg hover:shadow-md transition-shadow cursor-pointer" data-region="north">
+                    <div class="text-4xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">North India</h3>
+                    <p class="text-sm text-gray-600">Sharma, Gupta, Agarwal, Bansal, Mittal</p>
+                </div>
+                
+                <div class="text-center p-4 border rounded-lg hover:shadow-md transition-shadow cursor-pointer" data-region="south">
+                    <div class="text-4xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-palm-tree"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">South India</h3>
+                    <p class="text-sm text-gray-600">Iyer, Reddy, Nair, Pillai, Rao</p>
+                </div>
+                
+                <div class="text-center p-4 border rounded-lg hover:shadow-md transition-shadow cursor-pointer" data-region="west">
+                    <div class="text-4xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">West India</h3>
+                    <p class="text-sm text-gray-600">Patel, Shah, Mehta, Desai, Joshi</p>
+                </div>
+                
+                <div class="text-center p-4 border rounded-lg hover:shadow-md transition-shadow cursor-pointer" data-region="east">
+                    <div class="text-4xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">East India</h3>
+                    <p class="text-sm text-gray-600">Chatterjee, Mukherjee, Banerjee, Das, Sen</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Surname Origins -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Types of Surname Origins</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Occupational Surnames</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><strong>Patel</strong> - Village headman</li>
+                        <li><strong>Joshi</strong> - Astrologer</li>
+                        <li><strong>Carpenter</strong> - Woodworker</li>
+                        <li><strong>Goldsmith</strong> - Gold worker</li>
+                        <li><strong>Merchant</strong> - Trader</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Geographical Surnames</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><strong>Punjabi</strong> - From Punjab</li>
+                        <li><strong>Bengali</strong> - From Bengal</li>
+                        <li><strong>Gujarati</strong> - From Gujarat</li>
+                        <li><strong>Marathi</strong> - From Maharashtra</li>
+                        <li><strong>Tamil</strong> - From Tamil Nadu</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Patronymic Surnames</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><strong>Kumar</strong> - Son of</li>
+                        <li><strong>Singh</strong> - Lion (adopted name)</li>
+                        <li><strong>Devi</strong> - Goddess (for women)</li>
+                        <li><strong>Lal</strong> - Beloved</li>
+                        <li><strong>Prasad</strong> - Blessing</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Caste-based Surnames</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><strong>Brahmin</strong> - Priestly class</li>
+                        <li><strong>Kshatriya</strong> - Warrior class</li>
+                        <li><strong>Vaishya</strong> - Merchant class</li>
+                        <li><strong>Shudra</strong> - Service class</li>
+                        <li><strong>Various</strong> - Sub-castes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Surname -->
+        <div class="bg-white rounded-lg shadow-sm p-8">
+            <h2 class="text-3xl font-bold text-center mb-8">Submit a Surname</h2>
+            <div class="max-w-2xl mx-auto">
+                <p class="text-gray-600 mb-6 text-center">Don't see your surname listed? Help us expand our database by submitting information about your family name.</p>
+                <form class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Surname" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <input type="text" placeholder="Region/State" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <textarea placeholder="Meaning and origin (if known)" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    <input type="email" placeholder="Your email (optional)" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <div class="text-center">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium">Submit Surname</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search functionality
+            const searchInput = document.getElementById('surnameSearch');
+            const searchButton = document.querySelector('.hero button');
+            
+            function performSearch() {
+                const query = searchInput.value.trim();
+                if (query) {
+                    alert(`Searching for surname: "${query}"\n\nThis would display:\n• Detailed meaning and origin\n• Regional distribution\n• Historical significance\n• Famous people with this surname\n• Related surnames`);
+                } else {
+                    alert('Please enter a surname to search.');
+                }
+            }
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+            // Alphabet navigation
+            document.querySelectorAll('.alphabet-nav').forEach(button => {
+                button.addEventListener('click', () => {
+                    const letter = button.dataset.letter;
+                    alert(`Showing surnames starting with "${letter}"\n\nThis would display a filtered list of all surnames beginning with the selected letter, organized alphabetically.`);
+                });
+            });
+
+            // Surname card clicks
+            document.querySelectorAll('.surname-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const surname = card.dataset.surname;
+                    const surnameTitle = card.querySelector('h3').textContent;
+                    const meaning = card.querySelector('.text-gray-600').textContent;
+                    const origin = card.querySelector('.text-gray-500').textContent;
+                    
+                    alert(`${surnameTitle} - Detailed Information\n\n${meaning}\n${origin}\n\nThis would show:\n• Complete etymology\n• Historical background\n• Geographic distribution\n• Notable bearers\n• Variations and spellings\n• DNA connections`);
+                });
+            });
+
+            // Regional surname exploration
+            document.querySelectorAll('[data-region]').forEach(region => {
+                region.addEventListener('click', () => {
+                    const regionName = region.querySelector('h3').textContent;
+                    const surnames = region.querySelector('.text-gray-600').textContent;
+                    
+                    alert(`${regionName} Surnames\n\nCommon surnames: ${surnames}\n\nThis would display:\n• Complete list of regional surnames\n• Cultural and historical context\n• Migration patterns\n• Linguistic origins\n• Caste and community associations`);
+                });
+            });
+
+            // Submit surname form
+            document.querySelector('form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const surname = document.querySelector('input[placeholder="Surname"]').value;
+                const region = document.querySelector('input[placeholder="Region/State"]').value;
+                const meaning = document.querySelector('textarea').value;
+                const email = document.querySelector('input[type="email"]').value;
+                
+                if (surname && region) {
+                    alert(`Thank you for submitting "${surname}" from ${region}!\n\nYour submission will be reviewed by our genealogy experts and added to our database. ${email ? 'We\'ll notify you when it\'s published.' : ''}\n\nThis helps expand our comprehensive Indian surname database.`);
+                    
+                    // Reset form
+                    document.querySelector('form').reset();
+                } else {
+                    alert('Please fill in at least the surname and region fields.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

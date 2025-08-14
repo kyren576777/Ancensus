@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - Ancensus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #003366;
+            --medium-blue: #006699;
+            --bright-red: #CC0000;
+            --light-gray: #F0F0F0;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+        
+        .nav-button {
+            background-color: var(--dark-blue);
+        }
+        
+        .nav-button:hover {
+            background-color: var(--medium-blue);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+        }
+        
+        .job-card {
+            border-left: 4px solid var(--medium-blue);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-card {
+            border: 2px solid var(--medium-blue);
+        }
+        
+        .benefit-card:hover {
+            background-color: var(--medium-blue);
+            color: white;
+        }
+        
+        .apply-btn {
+            background-color: var(--medium-blue);
+        }
+        
+        .apply-btn:hover {
+            background-color: var(--dark-blue);
+        }
+        
+        .department-tag {
+            background-color: var(--medium-blue);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-1">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1862a033-89a4-49e4-a93a-7d46419d08ca.png" alt="Ancensus logo" class="h-12 w-auto">
+                <span class="text-2xl font-bold text-gray-800">Ancensus</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="Ancensus0.1.html" class="text-gray-700 hover:text-blue-700">Home</a>
+                <a href="family-tree.html" class="text-gray-700 hover:text-blue-700">Family Trees</a>
+                <a href="records.html" class="text-gray-700 hover:text-blue-700">Records</a>
+                <a href="dna.html" class="text-gray-700 hover:text-blue-700">DNA</a>
+                <a href="stories.html" class="text-gray-700 hover:text-blue-700">Stories</a>
+                <a href="help.html" class="text-gray-700 hover:text-blue-700">Help</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="dashboard.html" class="text-gray-700 hover:text-blue-700">Dashboard</a>
+                <a href="login.html" class="nav-button px-4 py-2 rounded-md text-white font-medium">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Join Our Mission</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Help us connect millions of Indians to their heritage through innovative technology and meaningful work</p>
+            <button class="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-bold text-lg">View Open Positions</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Why Work With Us -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Why Work at Ancensus?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Meaningful Impact</h3>
+                    <p class="text-gray-600">Your work directly helps millions of people discover their family history and cultural heritage.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-4xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Cutting-Edge Technology</h3>
+                    <p class="text-gray-600">Work with the latest AI, ML, and data science technologies in a fast-growing startup environment.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-4xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Amazing Team</h3>
+                    <p class="text-gray-600">Collaborate with passionate experts from diverse backgrounds who share your commitment to excellence.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Benefits & Perks</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="benefit-card bg-white p-6 rounded-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Competitive Salary</h3>
+                    <p class="text-sm text-gray-600">Market-leading compensation with equity options</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-6 rounded-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-medkit"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Health Insurance</h3>
+                    <p class="text-sm text-gray-600">Comprehensive medical coverage for you and family</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-6 rounded-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Flexible Work</h3>
+                    <p class="text-sm text-gray-600">Remote work options and flexible hours</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-6 rounded-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Learning Budget</h3>
+                    <p class="text-sm text-gray-600">Annual budget for courses and conferences</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-6 rounded-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Paid Time Off</h3>
+                    <p class="text-sm text-gray-600">Generous vacation and sick leave policy</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-6 rounded-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Parental Leave</h3>
+                    <p class="text-sm text-gray-600">Extended maternity and paternity leave</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-6 rounded-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Wellness Program</h3>
+                    <p class="text-sm text-gray-600">Gym membership and mental health support</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-6 rounded-lg transition-all duration-300 cursor-pointer">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Office Perks</h3>
+                    <p class="text-sm text-gray-600">Free meals, snacks, and beverages</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Positions -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Open Positions</h2>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button class="department-tag px-4 py-2 rounded-full text-sm font-medium" data-dept="all">All Departments</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300" data-dept="engineering">Engineering</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300" data-dept="data-science">Data Science</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300" data-dept="research">Research</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300" data-dept="product">Product</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300" data-dept="marketing">Marketing</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="jobsGrid">
+                <!-- Senior Software Engineer -->
+                <div class="job-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-dept="engineering">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Senior Software Engineer</h3>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Full-time</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="department-tag px-3 py-1 rounded-full text-sm font-medium mr-3">Engineering</span>
+                        <span class="text-sm text-gray-500">Gurgaon / Remote</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Build scalable backend systems for our genealogy platform. Work with Node.js, Python, and cloud technologies.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">₹15-25 LPA</div>
+                        <button class="apply-btn text-white px-4 py-2 rounded-lg hover:opacity-90">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Data Scientist -->
+                <div class="job-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-dept="data-science">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Data Scientist - ML/AI</h3>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Full-time</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="department-tag px-3 py-1 rounded-full text-sm font-medium mr-3">Data Science</span>
+                        <span class="text-sm text-gray-500">Bangalore / Remote</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Develop ML models for ancestry prediction and record matching. Experience with Python, TensorFlow, and NLP required.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">₹18-30 LPA</div>
+                        <button class="apply-btn text-white px-4 py-2 rounded-lg hover:opacity-90">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Genealogy Researcher -->
+                <div class="job-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-dept="research">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Senior Genealogy Researcher</h3>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Full-time</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="department-tag px-3 py-1 rounded-full text-sm font-medium mr-3">Research</span>
+                        <span class="text-sm text-gray-500">Delhi / Hybrid</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Lead research initiatives for Indian historical records. PhD in History or related field preferred.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">₹12-20 LPA</div>
+                        <button class="apply-btn text-white px-4 py-2 rounded-lg hover:opacity-90">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Product Manager -->
+                <div class="job-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-dept="product">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Product Manager - DNA</h3>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Full-time</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="department-tag px-3 py-1 rounded-full text-sm font-medium mr-3">Product</span>
+                        <span class="text-sm text-gray-500">Mumbai / Remote</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Drive product strategy for our DNA testing and analysis platform. 3+ years PM experience required.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">₹20-35 LPA</div>
+                        <button class="apply-btn text-white px-4 py-2 rounded-lg hover:opacity-90">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Frontend Developer -->
+                <div class="job-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-dept="engineering">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Frontend Developer - React</h3>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Full-time</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="department-tag px-3 py-1 rounded-full text-sm font-medium mr-3">Engineering</span>
+                        <span class="text-sm text-gray-500">Pune / Remote</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Build beautiful, responsive user interfaces for our genealogy platform. React, TypeScript, and modern CSS required.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">₹10-18 LPA</div>
+                        <button class="apply-btn text-white px-4 py-2 rounded-lg hover:opacity-90">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Marketing Manager -->
+                <div class="job-card bg-white rounded-lg shadow-sm p-6 transition-all duration-300 cursor-pointer" data-dept="marketing">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold">Digital Marketing Manager</h3>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Full-time</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="department-tag px-3 py-1 rounded-full text-sm font-medium mr-3">Marketing</span>
+                        <span class="text-sm text-gray-500">Gurgaon / Hybrid</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Lead digital marketing campaigns to grow our user base. Experience with SEO, SEM, and social media marketing.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">₹8-15 LPA</div>
+                        <button class="apply-btn text-white px-4 py-2 rounded-lg hover:opacity-90">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Culture -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Our Culture</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">What We Value</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mr-3 mt-1"></i>
+                            <span><strong>Innovation:</strong> We encourage creative thinking and experimentation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mr-3 mt-1"></i>
+                            <span><strong>Collaboration:</strong> We work together to achieve common goals</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mr-3 mt-1"></i>
+                            <span><strong>Diversity:</strong> We celebrate different perspectives and backgrounds</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mr-3 mt-1"></i>
+                            <span><strong>Growth:</strong> We invest in your professional development</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Life at Ancensus</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-star text-yellow-500 mr-3 mt-1"></i>
+                            <span>Regular team building activities and offsites</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-star text-yellow-500 mr-3 mt-1"></i>
+                            <span>Monthly tech talks and knowledge sharing sessions</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-star text-yellow-500 mr-3 mt-1"></i>
+                            <span>Flexible work arrangements and work-life balance</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-star text-yellow-500 mr-3 mt-1"></i>
+                            <span>Open communication and flat organizational structure</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Application Process -->
+        <div class="bg-white rounded-lg shadow-sm p-8">
+            <h2 class="text-3xl font-bold text-center mb-8">Application Process</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="text-3xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">1. Apply Online</h3>
+                    <p class="text-sm text-gray-600">Submit your application through our careers portal</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-3xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">2. Phone Screen</h3>
+                    <p class="text-sm text-gray-600">Initial conversation with our HR team</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-3xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">3. Technical Round</h3>
+                    <p class="text-sm text-gray-600">Technical interview with team members</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-3xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">4. Final Interview</h3>
+                    <p class="text-sm text-gray-600">Meet with leadership team and get offer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Department filtering
+            document.querySelectorAll('[data-dept]').forEach(button => {
+                if (button.tagName === 'BUTTON' && button.textContent.includes('Department')) {
+                    button.addEventListener('click', () => {
+                        // Update active button
+                        document.querySelectorAll('[data-dept]').forEach(btn => {
+                            if (btn.tagName === 'BUTTON' && btn.textContent.includes('Department')) {
+                                btn.classList.remove('department-tag');
+                                btn.classList.add('bg-gray-200', 'text-gray-700');
+                            }
+                        });
+                        button.classList.remove('bg-gray-200', 'text-gray-700');
+                        button.classList.add('department-tag');
+                        
+                        const dept = button.dataset.dept;
+                        const jobs = document.querySelectorAll('.job-card');
+                        
+                        jobs.forEach(job => {
+                            if (dept === 'all' || job.dataset.dept === dept) {
+                                job.style.display = 'block';
+                            } else {
+                                job.style.display = 'none';
+                            }
+                        });
+                    });
+                }
+            });
+
+            // Apply buttons
+            document.querySelectorAll('.apply-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const jobTitle = button.closest('.job-card').querySelector('h3').textContent;
+                    const department = button.closest('.job-card').querySelector('.department-tag').textContent;
+                    const location = button.closest('.job-card').querySelector('.text-gray-500').textContent;
+                    
+                    alert(`Apply for: ${jobTitle}\nDepartment: ${department}\nLocation: ${location}\n\nThis would redirect to our application portal where you can:\n• Upload your resume\n• Fill out application form\n• Answer role-specific questions\n• Schedule initial interview`);
+                });
+            });
+
+            // Job card clicks
+            document.querySelectorAll('.job-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const title = card.querySelector('h3').textContent;
+                    const department = card.querySelector('.department-tag').textContent;
+                    const description = card.querySelector('.text-gray-600').textContent;
+                    const salary = card.querySelector('.text-gray-500').textContent;
+                    
+                    alert(`${title}\n${department}\n\n${description}\n\nSalary: ${salary}\n\nThis would show detailed job description including:\n• Responsibilities\n• Requirements\n• Qualifications\n• Benefits\n• Team information`);
+                });
+            });
+
+            // Benefit cards
+            document.querySelectorAll('.benefit-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const title = card.querySelector('h3').textContent;
+                    const description = card.querySelector('.text-gray-600').textContent;
+                    
+                    alert(`${title}\n\n${description}\n\nThis would provide detailed information about this benefit and how to access it.`);
+                });
+            });
+
+            // Hero CTA button
+            document.querySelector('.hero button').addEventListener('click', () => {
+                document.getElementById('jobsGrid').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

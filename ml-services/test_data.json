@@ -1,0 +1,12 @@
+{
+  "dna_markers": ["R1a1a", "J2a", "L1"],
+  "names": ["Rajesh Sharma", "Priya Patel"],
+  "locations": ["Delhi", "Mumbai", "Gujarat"],
+  "historical_records": [
+    {
+      "occupation": "farmer",
+      "language": "Hindi",
+      "region": "North India"
+    }
+  ]
+}

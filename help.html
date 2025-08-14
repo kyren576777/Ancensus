@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - Ancensus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --minty-green: #98FF98;
+            --frosty-green: #A8E6CF;
+            --smoggy-green: #7D9A6D;
+            --misty-green: #B2E0D4;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .nav-button {
+            background-color: var(--smoggy-green);
+        }
+        
+        .nav-button:hover {
+            background-color: var(--frosty-green);
+        }
+        
+        .help-card {
+            border-left: 4px solid var(--frosty-green);
+        }
+        
+        .help-card:hover {
+            border-left-color: var(--smoggy-green);
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-1">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1862a033-89a4-49e4-a93a-7d46419d08ca.png" alt="Ancensus logo" class="h-12 w-auto">
+                <span class="text-2xl font-bold text-gray-800">Ancensus</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="Ancensus0.1.html" class="text-gray-700 hover:text-green-700">Home</a>
+                <a href="family-tree.html" class="text-gray-700 hover:text-green-700">Family Tree</a>
+                <a href="records.html" class="text-gray-700 hover:text-green-700">Records</a>
+                <a href="dna.html" class="text-gray-700 hover:text-green-700">DNA</a>
+                <a href="stories.html" class="text-gray-700 hover:text-green-700">Stories</a>
+                <a href="help.html" class="text-green-700 font-semibold">Help</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="dashboard.html" class="text-gray-700 hover:text-green-700">Dashboard</a>
+                <a href="Ancensus0.1.html" class="nav-button px-4 py-2 rounded-md text-white font-medium">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-indigo-50 to-cyan-50 py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">Help & Support</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">Find answers to your questions and get the most out of your Ancensus experience</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Search Help -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 text-center">How can we help you?</h2>
+                <div class="relative">
+                    <input type="text" id="helpSearch" placeholder="Search for help topics, features, or questions..." 
+                           class="w-full border border-gray-300 rounded-lg px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <button class="absolute right-3 top-3 text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 mt-4">
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm cursor-pointer hover:bg-gray-200">Family Tree</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm cursor-pointer hover:bg-gray-200">DNA Testing</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm cursor-pointer hover:bg-gray-200">Records Search</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm cursor-pointer hover:bg-gray-200">Account Settings</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Help Categories -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div class="help-card bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow cursor-pointer" data-category="getting-started">
+                <div class="text-green-600 text-4xl mb-4">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Getting Started</h3>
+                <p class="text-gray-600 text-sm mb-4">Learn the basics of using Ancensus to build your family tree</p>
+                <div class="text-sm text-gray-500">
+                    <span>12 articles</span> • <span>5 min read</span>
+                </div>
+            </div>
+
+            <div class="help-card bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow cursor-pointer" data-category="family-tree">
+                <div class="text-blue-600 text-4xl mb-4">
+                    <i class="fas fa-sitemap"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Family Tree Help</h3>
+                <p class="text-gray-600 text-sm mb-4">Add family members, manage relationships, and organize your tree</p>
+                <div class="text-sm text-gray-500">
+                    <span>18 articles</span> • <span>8 min read</span>
+                </div>
+            </div>
+
+            <div class="help-card bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow cursor-pointer" data-category="dna">
+                <div class="text-purple-600 text-4xl mb-4">
+                    <i class="fas fa-dna"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">DNA & Testing</h3>
+                <p class="text-gray-600 text-sm mb-4">Understanding DNA results, matches, and health insights</p>
+                <div class="text-sm text-gray-500">
+                    <span>15 articles</span> • <span>10 min read</span>
+                </div>
+            </div>
+
+            <div class="help-card bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow cursor-pointer" data-category="records">
+                <div class="text-orange-600 text-4xl mb-4">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Records & Research</h3>
+                <p class="text-gray-600 text-sm mb-4">Search historical records and build your family history</p>
+                <div class="text-sm text-gray-500">
+                    <span>22 articles</span> • <span>12 min read</span>
+                </div>
+            </div>
+
+            <div class="help-card bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow cursor-pointer" data-category="privacy">
+                <div class="text-red-600 text-4xl mb-4">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Privacy & Security</h3>
+                <p class="text-gray-600 text-sm mb-4">Manage your privacy settings and keep your data secure</p>
+                <div class="text-sm text-gray-500">
+                    <span>8 articles</span> • <span>6 min read</span>
+                </div>
+            </div>
+
+            <div class="help-card bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow cursor-pointer" data-category="account">
+                <div class="text-indigo-600 text-4xl mb-4">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Account Management</h3>
+                <p class="text-gray-600 text-sm mb-4">Manage your subscription, billing, and account settings</p>
+                <div class="text-sm text-gray-500">
+                    <span>10 articles</span> • <span>4 min read</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Articles -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Popular Help Articles</h2>
+            <div class="space-y-4">
+                <div class="flex items-start space-x-4 p-4 hover:bg-gray-50 rounded-lg cursor-pointer">
+                    <div class="text-green-600 text-xl">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-gray-900 mb-1">How to start building your family tree</h3>
+                        <p class="text-sm text-gray-600 mb-2">Step-by-step guide to creating your first family tree and adding family members</p>
+                        <div class="flex items-center text-xs text-gray-500">
+                            <span>Getting Started</span>
+                            <span class="mx-2">•</span>
+                            <span>5 min read</span>
+                            <span class="mx-2">•</span>
+                            <span>1,234 views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4 p-4 hover:bg-gray-50 rounded-lg cursor-pointer">
+                    <div class="text-blue-600 text-xl">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-gray-900 mb-1">Understanding your DNA results</h3>
+                        <p class="text-sm text-gray-600 mb-2">Learn how to interpret your ethnicity estimate, DNA matches, and health insights</p>
+                        <div class="flex items-center text-xs text-gray-500">
+                            <span>DNA & Testing</span>
+                            <span class="mx-2">•</span>
+                            <span>8 min read</span>
+                            <span class="mx-2">•</span>
+                            <span>987 views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4 p-4 hover:bg-gray-50 rounded-lg cursor-pointer">
+                    <div class="text-purple-600 text-xl">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-gray-900 mb-1">How to search historical records effectively</h3>
+                        <p class="text-sm text-gray-600 mb-2">Tips and tricks for finding your ancestors in census, birth, and marriage records</p>
+                        <div class="flex items-center text-xs text-gray-500">
+                            <span>Records & Research</span>
+                            <span class="mx-2">•</span>
+                            <span>10 min read</span>
+                            <span class="mx-2">•</span>
+                            <span>756 views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4 p-4 hover:bg-gray-50 rounded-lg cursor-pointer">
+                    <div class="text-orange-600 text-xl">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-gray-900 mb-1">Managing your privacy settings</h3>
+                        <p class="text-sm text-gray-600 mb-2">Control who can see your family tree and personal information</p>
+                        <div class="flex items-center text-xs text-gray-500">
+                            <span>Privacy & Security</span>
+                            <span class="mx-2">•</span>
+                            <span>6 min read</span>
+                            <span class="mx-2">•</span>
+                            <span>543 views</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <div class="faq-item pb-4">
+                    <button class="faq-question w-full text-left flex items-center justify-between py-2 focus:outline-none">
+                        <span class="font-semibold text-gray-900">How accurate are the DNA results?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden mt-2 text-gray-600 text-sm">
+                        Our DNA analysis uses advanced algorithms and compares your DNA to reference populations from around the world. Ethnicity estimates are typically accurate to within 5-10% for major populations, with higher precision for well-represented groups in our database.
+                    </div>
+                </div>
+
+                <div class="faq-item pb-4">
+                    <button class="faq-question w-full text-left flex items-center justify-between py-2 focus:outline-none">
+                        <span class="font-semibold text-gray-900">How long does it take to get DNA results?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden mt-2 text-gray-600 text-sm">
+                        After we receive your sample at our lab, it typically takes 6-8 weeks to process and analyze your DNA. You'll receive email notifications at each step of the process, and can track your kit's progress in your account dashboard.
+                    </div>
+                </div>
+
+                <div class="faq-item pb-4">
+                    <button class="faq-question w-full text-left flex items-center justify-between py-2 focus:outline-none">
+                        <span class="font-semibold text-gray-900">Can I download my family tree?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden mt-2 text-gray-600 text-sm">
+                        Yes! You can export your family tree in multiple formats including GEDCOM (for use with other genealogy software), PDF charts, and Excel spreadsheets. Go to your family tree page and click the "Export" button to see all available options.
+                    </div>
+                </div>
+
+                <div class="faq-item pb-4">
+                    <button class="faq-question w-full text-left flex items-center justify-between py-2 focus:outline-none">
+                        <span class="font-semibold text-gray-900">How do I contact DNA matches?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden mt-2 text-gray-600 text-sm">
+                        You can send secure messages to your DNA matches through our platform. Go to your DNA matches page, click on a match, and select "Send Message." All communications are private and secure, and matches can choose their preferred contact settings.
+                    </div>
+                </div>
+
+                <div class="faq-item pb-4">
+                    <button class="faq-question w-full text-left flex items-center justify-between py-2 focus:outline-none">
+                        <span class="font-semibold text-gray-900">Is my personal information secure?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden mt-2 text-gray-600 text-sm">
+                        We take your privacy and security very seriously. All data is encrypted in transit and at rest, we never sell your personal information, and you have full control over your privacy settings. We comply with international data protection regulations including GDPR.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Support -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Contact Support</h2>
+                <p class="text-gray-600 mb-6">Can't find what you're looking for? Our support team is here to help.</p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                        <div class="text-green-600">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Live Chat</div>
+                            <div class="text-sm text-gray-600">Available 24/7 for immediate assistance</div>
+                        </div>
+                        <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm">
+                            Start Chat
+                        </button>
+                    </div>
+
+                    <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                        <div class="text-blue-600">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Email Support</div>
+                            <div class="text-sm text-gray-600">Response within 24 hours</div>
+                        </div>
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm">
+                            Send Email
+                        </button>
+                    </div>
+
+                    <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                        <div class="text-purple-600">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Phone Support</div>
+                            <div class="text-sm text-gray-600">Mon-Fri, 9 AM - 6 PM IST</div>
+                        </div>
+                        <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-md text-sm">
+                            Call Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Community Forum</h2>
+                <p class="text-gray-600 mb-6">Connect with other Ancensus users and genealogy enthusiasts.</p>
+                
+                <div class="space-y-4">
+                    <div class="border-l-4 border-green-500 pl-4">
+                        <h3 class="font-semibold text-gray-900">Getting Started</h3>
+                        <p class="text-sm text-gray-600">New to genealogy? Get tips from experienced researchers.</p>
+                        <div class="text-xs text-gray-500 mt-1">1,234 posts • 567 members</div>
+                    </div>
+
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h3 class="font-semibold text-gray-900">DNA Discussion</h3>
+                        <p class="text-sm text-gray-600">Share DNA discoveries and get help interpreting results.</p>
+                        <div class="text-xs text-gray-500 mt-1">892 posts • 423 members</div>
+                    </div>
+
+                    <div class="border-l-4 border-purple-500 pl-4">
+                        <h3 class="font-semibold text-gray-900">Indian Genealogy</h3>
+                        <p class="text-sm text-gray-600">Specialized help for researching Indian family history.</p>
+                        <div class="text-xs text-gray-500 mt-1">2,156 posts • 1,089 members</div>
+                    </div>
+                </div>
+
+                <button class="w-full mt-6 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md">
+                    Join Community Forum
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ functionality
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const icon = question.querySelector('i');
+                    
+                    if (answer.classList.contains('hidden')) {
+                        answer.classList.remove('hidden');
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        answer.classList.add('hidden');
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+
+            // Help category clicks
+            document.querySelectorAll('[data-category]').forEach(card => {
+                card.addEventListener('click', () => {
+                    const category = card.dataset.category;
+                    const title = card.querySelector('h3').textContent;
+                    alert(`Opening ${title} help section:\n\nThis would show:\n• Detailed articles and guides\n• Step-by-step tutorials\n• Video demonstrations\n• Common troubleshooting tips\n• Related help topics`);
+                });
+            });
+
+            // Search functionality
+            document.getElementById('helpSearch').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const query = e.target.value;
+                    if (query.trim()) {
+                        alert(`Searching for: "${query}"\n\nResults would include:\n• Relevant help articles\n• FAQ answers\n• Video tutorials\n• Community discussions\n• Contact support options`);
+                    }
+                }
+            });
+
+            // Quick search tags
+            document.querySelectorAll('.bg-gray-100.text-gray-700').forEach(tag => {
+                tag.addEventListener('click', () => {
+                    const topic = tag.textContent;
+                    alert(`Showing help for: ${topic}\n\nThis would display:\n• Related articles\n• Quick start guides\n• Common questions\n• Video tutorials\n• Expert tips`);
+                });
+            });
+
+            // Popular articles
+            document.querySelectorAll('.hover\\:bg-gray-50').forEach(article => {
+                article.addEventListener('click', () => {
+                    const title = article.querySelector('h3').textContent;
+                    alert(`Opening article: "${title}"\n\nThis would show:\n• Full article content\n• Step-by-step instructions\n• Screenshots and examples\n• Related articles\n• User comments and ratings`);
+                });
+            });
+
+            // Contact support buttons
+            document.querySelectorAll('button').forEach(btn => {
+                if (btn.textContent === 'Start Chat') {
+                    btn.addEventListener('click', () => {
+                        alert('Starting live chat...\n\n• Connect with support agent\n• Real-time assistance\n• Screen sharing available\n• Chat history saved\n• Available 24/7');
+                    });
+                } else if (btn.textContent === 'Send Email') {
+                    btn.addEventListener('click', () => {
+                        alert('Opening email support form...\n\n• Detailed problem description\n• Attach screenshots\n• Priority level selection\n• Response within 24 hours\n• Ticket tracking number');
+                    });
+                } else if (btn.textContent === 'Call Now') {
+                    btn.addEventListener('click', () => {
+                        alert('Phone Support: +91-1800-ANCENSUS\n\n• Direct phone support\n• Mon-Fri, 9 AM - 6 PM IST\n• Technical assistance\n• Account help\n• Genealogy guidance');
+                    });
+                } else if (btn.textContent === 'Join Community Forum') {
+                    btn.addEventListener('click', () => {
+                        alert('Joining Ancensus Community Forum...\n\n• Connect with other users\n• Share discoveries\n• Get research tips\n• Ask questions\n• Help others\n• Expert moderators');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

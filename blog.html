@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Ancensus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #003366;
+            --medium-blue: #006699;
+            --bright-red: #CC0000;
+            --light-gray: #F0F0F0;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+        
+        .nav-button {
+            background-color: var(--dark-blue);
+        }
+        
+        .nav-button:hover {
+            background-color: var(--medium-blue);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+        }
+        
+        .blog-card {
+            border-left: 4px solid var(--medium-blue);
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-tag {
+            background-color: var(--medium-blue);
+            color: white;
+        }
+        
+        .featured-post {
+            border: 2px solid var(--medium-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-1">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1862a033-89a4-49e4-a93a-7d46419d08ca.png" alt="Ancensus logo" class="h-12 w-auto">
+                <span class="text-2xl font-bold text-gray-800">Ancensus</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="Ancensus0.1.html" class="text-gray-700 hover:text-blue-700">Home</a>
+                <a href="family-tree.html" class="text-gray-700 hover:text-blue-700">Family Trees</a>
+                <a href="records.html" class="text-gray-700 hover:text-blue-700">Records</a>
+                <a href="dna.html" class="text-gray-700 hover:text-blue-700">DNA</a>
+                <a href="stories.html" class="text-gray-700 hover:text-blue-700">Stories</a>
+                <a href="help.html" class="text-gray-700 hover:text-blue-700">Help</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="dashboard.html" class="text-gray-700 hover:text-blue-700">Dashboard</a>
+                <a href="login.html" class="nav-button px-4 py-2 rounded-md text-white font-medium">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Ancensus Blog</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Discover stories, tips, and insights about Indian genealogy and family history research</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Featured Post -->
+        <div class="featured-post bg-white rounded-lg p-6 mb-8">
+            <div class="flex items-center mb-4">
+                <span class="category-tag px-3 py-1 rounded-full text-sm font-medium mr-3">Featured</span>
+                <span class="text-sm text-gray-500">December 15, 2023</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Tracing Your Roots: A Complete Guide to Indian Genealogy Research</h2>
+            <p class="text-gray-600 mb-4">Discover the fascinating world of Indian genealogy research with our comprehensive guide. Learn about the unique challenges and opportunities of tracing Indian ancestry, from understanding historical records to navigating cultural traditions.</p>
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/718a2825-e9f1-4a77-bbaf-42655751eab9.png" alt="Author" class="w-10 h-10 rounded-full mr-3">
+                    <div>
+                        <div class="font-semibold text-gray-900">Dr. Priya Sharma</div>
+                        <div class="text-sm text-gray-500">Genealogy Expert</div>
+                    </div>
+                </div>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">Read More</button>
+            </div>
+        </div>
+
+        <!-- Blog Categories -->
+        <div class="mb-8">
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Categories</h3>
+            <div class="flex flex-wrap gap-3">
+                <button class="category-tag px-4 py-2 rounded-full text-sm font-medium hover:opacity-80">All Posts</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300">Research Tips</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300">DNA Analysis</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300">Historical Records</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300">Success Stories</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300">Technology</button>
+            </div>
+        </div>
+
+        <!-- Blog Posts Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Blog Post 1 -->
+            <article class="blog-card bg-white rounded-lg shadow-sm overflow-hidden transition-all duration-300 cursor-pointer">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1d62eecc-67c8-4a46-8e7b-33b0e2ca21a3.png" alt="Census records" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-medium mr-2">Research Tips</span>
+                        <span class="text-sm text-gray-500">Dec 10, 2023</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Understanding British India Census Records</h3>
+                    <p class="text-gray-600 mb-4">Learn how to navigate and interpret census records from the British colonial period in India...</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">5 min read</div>
+                        <button class="text-blue-600 hover:text-blue-800 font-medium">Read More</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Blog Post 2 -->
+            <article class="blog-card bg-white rounded-lg shadow-sm overflow-hidden transition-all duration-300 cursor-pointer">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6cfde90a-3304-449d-8c9b-2e4d11926356.png" alt="DNA testing" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs font-medium mr-2">DNA Analysis</span>
+                        <span class="text-sm text-gray-500">Dec 8, 2023</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">DNA Testing for Indian Ancestry</h3>
+                    <p class="text-gray-600 mb-4">Discover what DNA testing can reveal about your Indian heritage and how to interpret results...</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">8 min read</div>
+                        <button class="text-blue-600 hover:text-blue-800 font-medium">Read More</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Blog Post 3 -->
+            <article class="blog-card bg-white rounded-lg shadow-sm overflow-hidden transition-all duration-300 cursor-pointer">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3aadd9e2-9d80-42ef-9991-f716e59a4937.png" alt="Marriage records" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-medium mr-2">Historical Records</span>
+                        <span class="text-sm text-gray-500">Dec 5, 2023</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Marriage Records Across Indian States</h3>
+                    <p class="text-gray-600 mb-4">A comprehensive guide to finding and understanding marriage records from different Indian states...</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">6 min read</div>
+                        <button class="text-blue-600 hover:text-blue-800 font-medium">Read More</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Blog Post 4 -->
+            <article class="blog-card bg-white rounded-lg shadow-sm overflow-hidden transition-all duration-300 cursor-pointer">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b1361930-74ef-468b-b454-202ad1a775e0.png" alt="Success story" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs font-medium mr-2">Success Stories</span>
+                        <span class="text-sm text-gray-500">Dec 3, 2023</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">From Mumbai to Toronto: A Migration Story</h3>
+                    <p class="text-gray-600 mb-4">How one family traced their journey from India to Canada using genealogy research...</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">7 min read</div>
+                        <button class="text-blue-600 hover:text-blue-800 font-medium">Read More</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Blog Post 5 -->
+            <article class="blog-card bg-white rounded-lg shadow-sm overflow-hidden transition-all duration-300 cursor-pointer">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/76380d52-b3d3-44f8-98b3-6849619202de.png" alt="Ancient texts" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs font-medium mr-2">Historical Records</span>
+                        <span class="text-sm text-gray-500">Nov 30, 2023</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Decoding Ancient Palm Leaf Manuscripts</h3>
+                    <p class="text-gray-600 mb-4">Learn about the treasure trove of genealogical information hidden in ancient palm leaf manuscripts...</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">10 min read</div>
+                        <button class="text-blue-600 hover:text-blue-800 font-medium">Read More</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Blog Post 6 -->
+            <article class="blog-card bg-white rounded-lg shadow-sm overflow-hidden transition-all duration-300 cursor-pointer">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d6427b08-6ea1-4d2d-8a67-d096484b1db4.png" alt="Technology" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs font-medium mr-2">Technology</span>
+                        <span class="text-sm text-gray-500">Nov 28, 2023</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">AI in Genealogy: The Future is Here</h3>
+                    <p class="text-gray-600 mb-4">Explore how artificial intelligence is revolutionizing genealogy research and family tree building...</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">9 min read</div>
+                        <button class="text-blue-600 hover:text-blue-800 font-medium">Read More</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- Load More Button -->
+        <div class="text-center mt-12">
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-md font-medium">Load More Posts</button>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mt-12 text-center">
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Stay Updated</h3>
+            <p class="text-gray-600 mb-6">Subscribe to our newsletter for the latest genealogy tips, success stories, and research insights.</p>
+            <div class="max-w-md mx-auto flex">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-r-md font-medium">Subscribe</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Category filter functionality
+            document.querySelectorAll('button[class*="category-tag"], button[class*="bg-gray-200"]').forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    document.querySelectorAll('button[class*="category-tag"], button[class*="bg-gray-200"]').forEach(btn => {
+                        btn.className = btn.className.replace('category-tag', 'bg-gray-200 text-gray-700');
+                    });
+                    
+                    // Add active class to clicked button
+                    button.className = button.className.replace('bg-gray-200 text-gray-700', 'category-tag');
+                    
+                    const category = button.textContent;
+                    alert(`Filtering posts by: ${category}\n\nThis would show only posts from the selected category.`);
+                });
+            });
+
+            // Blog post click handlers
+            document.querySelectorAll('.blog-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const title = card.querySelector('h3').textContent;
+                    alert(`Opening blog post: ${title}\n\nThis would navigate to the full blog post page.`);
+                });
+            });
+
+            // Featured post read more
+            document.querySelector('.featured-post button').addEventListener('click', () => {
+                alert('Opening featured post: "Tracing Your Roots: A Complete Guide to Indian Genealogy Research"\n\nThis would navigate to the full article.');
+            });
+
+            // Load more posts
+            document.querySelector('button:contains("Load More Posts")') || document.querySelectorAll('button').forEach(btn => {
+                if (btn.textContent.includes('Load More')) {
+                    btn.addEventListener('click', () => {
+                        alert('Loading more blog posts...\n\nThis would fetch and display additional blog posts from the server.');
+                    });
+                }
+            });
+
+            // Newsletter subscription
+            document.querySelector('button:contains("Subscribe")') || document.querySelectorAll('button').forEach(btn => {
+                if (btn.textContent.includes('Subscribe')) {
+                    btn.addEventListener('click', () => {
+                        const email = document.querySelector('input[type="email"]').value;
+                        if (email) {
+                            alert(`Thank you for subscribing with email: ${email}\n\nYou'll receive our latest genealogy insights and tips!`);
+                            document.querySelector('input[type="email"]').value = '';
+                        } else {
+                            alert('Please enter a valid email address.');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

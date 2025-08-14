@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Ancensus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #003366;
+            --medium-blue: #006699;
+            --bright-red: #CC0000;
+            --light-gray: #F0F0F0;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+        
+        .nav-button {
+            background-color: var(--dark-blue);
+        }
+        
+        .nav-button:hover {
+            background-color: var(--medium-blue);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+        }
+        
+        .team-card {
+            border-left: 4px solid var(--medium-blue);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--medium-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+        }
+        
+        .timeline-item {
+            border-left: 3px solid var(--medium-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-1">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1862a033-89a4-49e4-a93a-7d46419d08ca.png" alt="Ancensus logo" class="h-12 w-auto">
+                <span class="text-2xl font-bold text-gray-800">Ancensus</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="Ancensus0.1.html" class="text-gray-700 hover:text-blue-700">Home</a>
+                <a href="family-tree.html" class="text-gray-700 hover:text-blue-700">Family Trees</a>
+                <a href="records.html" class="text-gray-700 hover:text-blue-700">Records</a>
+                <a href="dna.html" class="text-gray-700 hover:text-blue-700">DNA</a>
+                <a href="stories.html" class="text-gray-700 hover:text-blue-700">Stories</a>
+                <a href="help.html" class="text-gray-700 hover:text-blue-700">Help</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="dashboard.html" class="text-gray-700 hover:text-blue-700">Dashboard</a>
+                <a href="login.html" class="nav-button px-4 py-2 rounded-md text-white font-medium">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">About Ancensus</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Connecting millions of Indians to their roots through cutting-edge genealogy technology and comprehensive historical records</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Mission Statement -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Our Mission</h2>
+            <div class="max-w-4xl mx-auto text-center">
+                <p class="text-lg text-gray-700 mb-6">
+                    At Ancensus, we believe every Indian has the right to know their heritage. Our mission is to democratize access to genealogical information, making it possible for every citizen to discover their family history, understand their cultural roots, and connect with their ancestral legacy.
+                </p>
+                <p class="text-lg text-gray-700">
+                    Through advanced AI, machine learning, and the largest collection of Indian historical records, we're building bridges between past and present, helping families reunite across generations and continents.
+                </p>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="stat-card rounded-lg p-6 text-center">
+                <div class="text-3xl font-bold mb-2">50M+</div>
+                <div class="text-sm opacity-90">Historical Records</div>
+            </div>
+            <div class="stat-card rounded-lg p-6 text-center">
+                <div class="text-3xl font-bold mb-2">2M+</div>
+                <div class="text-sm opacity-90">Family Trees</div>
+            </div>
+            <div class="stat-card rounded-lg p-6 text-center">
+                <div class="text-3xl font-bold mb-2">500K+</div>
+                <div class="text-sm opacity-90">DNA Tests Processed</div>
+            </div>
+            <div class="stat-card rounded-lg p-6 text-center">
+                <div class="text-3xl font-bold mb-2">1M+</div>
+                <div class="text-sm opacity-90">Users Connected</div>
+            </div>
+        </div>
+
+        <!-- Our Story -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Our Story</h2>
+            <div class="max-w-4xl mx-auto">
+                <p class="text-gray-700 mb-6">
+                    Ancensus was founded in 2020 by a team of genealogy enthusiasts, data scientists, and historians who recognized the unique challenges of tracing Indian ancestry. Unlike Western genealogy platforms, Indian family history research requires understanding of complex cultural traditions, multiple languages, diverse record-keeping systems, and the impact of historical events like Partition.
+                </p>
+                <p class="text-gray-700 mb-6">
+                    Our founders, having struggled to trace their own family histories, realized that millions of Indians faced similar challenges. Traditional genealogy methods often fell short when dealing with Sanskrit names, regional variations, caste systems, and the oral tradition of family history preservation.
+                </p>
+                <p class="text-gray-700">
+                    Today, Ancensus has grown into India's premier genealogy platform, serving not just individual families but also government agencies, researchers, and institutions working to preserve and understand India's rich demographic heritage.
+                </p>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Our Journey</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="space-y-8">
+                    <div class="timeline-item pl-8 relative">
+                        <div class="absolute left-0 top-0 w-4 h-4 bg-blue-600 rounded-full -ml-2"></div>
+                        <div class="font-bold text-lg">2020 - Foundation</div>
+                        <p class="text-gray-600">Ancensus founded with a vision to digitize Indian genealogy research</p>
+                    </div>
+                    
+                    <div class="timeline-item pl-8 relative">
+                        <div class="absolute left-0 top-0 w-4 h-4 bg-blue-600 rounded-full -ml-2"></div>
+                        <div class="font-bold text-lg">2021 - First Million Records</div>
+                        <p class="text-gray-600">Digitized our first million historical records from British India Census</p>
+                    </div>
+                    
+                    <div class="timeline-item pl-8 relative">
+                        <div class="absolute left-0 top-0 w-4 h-4 bg-blue-600 rounded-full -ml-2"></div>
+                        <div class="font-bold text-lg">2022 - DNA Testing Launch</div>
+                        <p class="text-gray-600">Launched DNA testing services with India-specific genetic markers</p>
+                    </div>
+                    
+                    <div class="timeline-item pl-8 relative">
+                        <div class="absolute left-0 top-0 w-4 h-4 bg-blue-600 rounded-full -ml-2"></div>
+                        <div class="font-bold text-lg">2023 - AI Integration</div>
+                        <p class="text-gray-600">Introduced AI-powered record matching and family tree suggestions</p>
+                    </div>
+                    
+                    <div class="timeline-item pl-8 relative">
+                        <div class="absolute left-0 top-0 w-4 h-4 bg-blue-600 rounded-full -ml-2"></div>
+                        <div class="font-bold text-lg">2024 - Government Partnership</div>
+                        <p class="text-gray-600">Partnered with Indian government for census data digitization</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Meet Our Team</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- CEO -->
+                <div class="team-card bg-gray-50 rounded-lg p-6 text-center transition-all duration-300">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/718a2825-e9f1-4a77-bbaf-42655751eab9.png" alt="CEO" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold mb-2">Dr. Rajesh Kumar</h3>
+                    <p class="text-blue-600 font-medium mb-3">CEO & Co-Founder</p>
+                    <p class="text-gray-600 text-sm">Former Google engineer with PhD in Computer Science. Passionate about using technology to preserve cultural heritage.</p>
+                </div>
+
+                <!-- CTO -->
+                <div class="team-card bg-gray-50 rounded-lg p-6 text-center transition-all duration-300">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b1361930-74ef-468b-b454-202ad1a775e0.png" alt="CTO" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold mb-2">Dr. Priya Sharma</h3>
+                    <p class="text-blue-600 font-medium mb-3">CTO & Co-Founder</p>
+                    <p class="text-gray-600 text-sm">AI/ML expert with 15 years experience. Leads our technology development and data science initiatives.</p>
+                </div>
+
+                <!-- Head of Research -->
+                <div class="team-card bg-gray-50 rounded-lg p-6 text-center transition-all duration-300">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6cfde90a-3304-449d-8c9b-2e4d11926356.png" alt="Head of Research" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold mb-2">Prof. Amit Patel</h3>
+                    <p class="text-blue-600 font-medium mb-3">Head of Research</p>
+                    <p class="text-gray-600 text-sm">Historian and genealogy expert. Oversees our historical research and record verification processes.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Values -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Our Values</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Privacy & Security</h3>
+                    <p class="text-gray-600">Your family data is sacred. We use bank-level encryption and never share personal information without explicit consent.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-4xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Accuracy</h3>
+                    <p class="text-gray-600">Every record is verified by our team of historians and genealogy experts to ensure the highest quality data.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-4xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Inclusivity</h3>
+                    <p class="text-gray-600">We celebrate India's diversity, supporting all communities, languages, and traditions in their genealogy journey.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-4xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Innovation</h3>
+                    <p class="text-gray-600">We continuously push the boundaries of genealogy technology to make family history research easier and more accessible.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recognition -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Recognition & Awards</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center p-4">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">Best Tech Startup 2023</h4>
+                    <p class="text-sm text-gray-600">India Digital Awards</p>
+                </div>
+                
+                <div class="text-center p-4">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">Innovation in Heritage</h4>
+                    <p class="text-sm text-gray-600">UNESCO Recognition</p>
+                </div>
+                
+                <div class="text-center p-4">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">Top Genealogy Platform</h4>
+                    <p class="text-sm text-gray-600">Asian Tech Review</p>
+                </div>
+                
+                <div class="text-center p-4">
+                    <div class="text-3xl mb-3" style="color: var(--medium-blue);">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">Data Privacy Excellence</h4>
+                    <p class="text-sm text-gray-600">Cyber Security Council</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="bg-white rounded-lg shadow-sm p-8">
+            <h2 class="text-3xl font-bold text-center mb-8">Get in Touch</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-3xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Headquarters</h3>
+                    <p class="text-gray-600">
+                        Ancensus Technologies Pvt. Ltd.<br>
+                        Cyber City, Gurgaon<br>
+                        Haryana 122002, India
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-3xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Email</h3>
+                    <p class="text-gray-600">
+                        General: info@ancensus.com<br>
+                        Support: support@ancensus.com<br>
+                        Press: press@ancensus.com
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-3xl mb-4" style="color: var(--medium-blue);">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Phone</h3>
+                    <p class="text-gray-600">
+                        India: +91-124-4567890<br>
+                        US: +1-555-ANCENSUS<br>
+                        UK: +44-20-7946-0958
+                    </p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium">Contact Us</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Team card interactions
+            document.querySelectorAll('.team-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const name = card.querySelector('h3').textContent;
+                    const role = card.querySelector('.text-blue-600').textContent;
+                    const bio = card.querySelector('.text-gray-600').textContent;
+                    
+                    alert(`${name}\n${role}\n\n${bio}\n\nThis would show:\n• Full professional biography\n• Educational background\n• Previous experience\n• Publications and achievements\n• Contact information`);
+                });
+            });
+
+            // Contact button
+            document.querySelector('button:contains("Contact Us")') || document.querySelectorAll('button').forEach(btn => {
+                if (btn.textContent.includes('Contact Us')) {
+                    btn.addEventListener('click', () => {
+                        alert('Contact Ancensus\n\nThis would open a contact form with:\n• Subject selection\n• Message composition\n• File attachment option\n• Priority level\n• Department routing\n\nOr redirect to a dedicated contact page with multiple communication options.');
+                    });
+                }
+            });
+
+            // Statistics animation (simple counter effect)
+            const animateCounters = () => {
+                document.querySelectorAll('.stat-card .text-3xl').forEach(counter => {
+                    const target = counter.textContent;
+                    const numericValue = parseInt(target.replace(/[^\d]/g, ''));
+                    
+                    if (numericValue > 0) {
+                        let current = 0;
+                        const increment = numericValue / 50;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= numericValue) {
+                                counter.textContent = target;
+                                clearInterval(timer);
+                            } else {
+                                const suffix = target.includes('M') ? 'M+' : target.includes('K') ? 'K+' : '+';
+                                counter.textContent = Math.floor(current) + suffix;
+                            }
+                        }, 50);
+                    }
+                });
+            };
+
+            // Trigger animation when stats come into view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+
+            const statsSection = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-4');
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+
+            // Timeline item interactions
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const year = item.querySelector('.font-bold').textContent;
+                    const description = item.querySelector('.text-gray-600').textContent;
+                    
+                    alert(`${year}\n\n${description}\n\nThis would show detailed information about this milestone including:\n• Key achievements\n• Team members involved\n• Technical challenges overcome\n• Impact on users\n• Media coverage`);
+                });
+            });
+
+            // Values section interactions
+            document.querySelectorAll('.text-center').forEach(valueCard => {
+                if (valueCard.querySelector('h3')) {
+                    valueCard.addEventListener('click', () => {
+                        const title = valueCard.querySelector('h3').textContent;
+                        const description = valueCard.querySelector('.text-gray-600').textContent;
+                        
+                        alert(`${title}\n\n${description}\n\nThis would provide more detailed information about how we implement this value in our daily operations and decision-making processes.`);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

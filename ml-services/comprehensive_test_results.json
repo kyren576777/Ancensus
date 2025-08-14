@@ -1,0 +1,122 @@
+[
+  {
+    "test_name": "DNA Matching",
+    "success": true,
+    "details": "Found 12 matches",
+    "timestamp": 1754312498.9930522
+  },
+  {
+    "test_name": "Name Analysis",
+    "success": true,
+    "details": "Analyzed 4 names",
+    "timestamp": 1754312501.0485055
+  },
+  {
+    "test_name": "Name Analysis - Structure",
+    "success": true,
+    "details": "Analysis contains origin data",
+    "timestamp": 1754312501.0486643
+  },
+  {
+    "test_name": "Location Analysis",
+    "success": true,
+    "details": "Analyzed 5 locations",
+    "timestamp": 1754312503.0864186
+  },
+  {
+    "test_name": "Migration Patterns",
+    "success": true,
+    "details": "Found 4 migration patterns",
+    "timestamp": 1754312503.086587
+  },
+  {
+    "test_name": "Relationship Recommendations",
+    "success": true,
+    "details": "Generated 20 recommendations",
+    "timestamp": 1754312505.120818
+  },
+  {
+    "test_name": "Recommendation Structure",
+    "success": true,
+    "details": "Recommendations contain confidence scores",
+    "timestamp": 1754312505.1210015
+  },
+  {
+    "test_name": "OCR Error Handling",
+    "success": true,
+    "details": "Correctly rejected request without image",
+    "timestamp": 1754312507.15239
+  },
+  {
+    "test_name": "Empty Data - predict",
+    "success": true,
+    "details": "Correctly rejected empty data",
+    "timestamp": 1754312509.1940823
+  },
+  {
+    "test_name": "Empty Data - analyze",
+    "success": true,
+    "details": "Correctly rejected empty data",
+    "timestamp": 1754312511.2214415
+  },
+  {
+    "test_name": "Empty Data - process-document",
+    "success": true,
+    "details": "Correctly rejected empty data",
+    "timestamp": 1754312513.2534304
+  },
+  {
+    "test_name": "Empty Data - analyze",
+    "success": true,
+    "details": "Correctly rejected empty data",
+    "timestamp": 1754312515.2876477
+  },
+  {
+    "test_name": "Empty Data - analyze",
+    "success": true,
+    "details": "Correctly rejected empty data",
+    "timestamp": 1754312517.33291
+  },
+  {
+    "test_name": "Invalid Data Types",
+    "success": false,
+    "details": "Unexpected response: 200",
+    "timestamp": 1754312519.358755
+  },
+  {
+    "test_name": "Large Dataset Processing",
+    "success": true,
+    "details": "Processed large DNA sequence in 2.04s",
+    "timestamp": 1754312521.4026399
+  },
+  {
+    "test_name": "Malformed JSON",
+    "success": false,
+    "details": "Expected 400, got 500",
+    "timestamp": 1754312523.443411
+  },
+  {
+    "test_name": "Concurrent Requests",
+    "success": true,
+    "details": "Handled 5 concurrent requests in 2.07s",
+    "timestamp": 1754312525.5141406
+  },
+  {
+    "test_name": "Response Time - health",
+    "success": true,
+    "details": "Responded in 2.06s",
+    "timestamp": 1754312527.5702772
+  },
+  {
+    "test_name": "Response Time - predict",
+    "success": true,
+    "details": "Responded in 2.04s",
+    "timestamp": 1754312529.6090188
+  },
+  {
+    "test_name": "Response Time - analyze",
+    "success": true,
+    "details": "Responded in 2.05s",
+    "timestamp": 1754312531.6594257
+  }
+]

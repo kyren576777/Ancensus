@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historical Records - Ancensus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #003366;
+            --medium-blue: #006699;
+            --bright-red: #CC0000;
+            --light-gray: #F0F0F0;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+        
+        .nav-button {
+            background-color: var(--dark-blue);
+        }
+        
+        .nav-button:hover {
+            background-color: var(--medium-blue);
+        }
+        
+        .record-card {
+            border-left: 4px solid var(--medium-blue);
+        }
+        
+        .record-card:hover {
+            border-left-color: var(--dark-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-1">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1862a033-89a4-49e4-a93a-7d46419d08ca.png" alt="Ancensus logo" class="h-12 w-auto">
+                <span class="text-2xl font-bold text-gray-800">Ancensus</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="Ancensus0.1.html" class="text-gray-700 hover:text-green-700">Home</a>
+                <a href="family-tree.html" class="text-gray-700 hover:text-green-700">Family Tree</a>
+                <a href="records.html" class="text-green-700 font-semibold">Records</a>
+                <a href="dna.html" class="text-gray-700 hover:text-green-700">DNA</a>
+                <a href="stories.html" class="text-gray-700 hover:text-green-700">Stories</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="dashboard.html" class="text-gray-700 hover:text-green-700">Dashboard</a>
+                <a href="Ancensus0.1.html" class="nav-button px-4 py-2 rounded-md text-white font-medium">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">Historical Records</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">Search through millions of Indian genealogical records to discover your family history</p>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Search Records</h2>
+            <form id="recordSearchForm" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                        <input type="text" id="firstName" class="w-full border border-gray-300 rounded-md px-3 py-2" placeholder="Enter first name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                        <input type="text" id="lastName" class="w-full border border-gray-300 rounded-md px-3 py-2" placeholder="Enter last name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                        <input type="text" id="location" class="w-full border border-gray-300 rounded-md px-3 py-2" placeholder="City, State">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Record Type</label>
+                        <select id="recordType" class="w-full border border-gray-300 rounded-md px-3 py-2">
+                            <option value="">All Records</option>
+                            <option value="census">Census</option>
+                            <option value="birth">Birth Certificate</option>
+                            <option value="marriage">Marriage Certificate</option>
+                            <option value="death">Death Certificate</option>
+                            <option value="immigration">Immigration</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Year From</label>
+                        <input type="number" id="yearFrom" class="w-full border border-gray-300 rounded-md px-3 py-2" min="1800" max="2024" placeholder="1900">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Year To</label>
+                        <input type="number" id="yearTo" class="w-full border border-gray-300 rounded-md px-3 py-2" min="1800" max="2024" placeholder="2024">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md flex items-center justify-center">
+                            <i class="fas fa-search mr-2"></i>
+                            Search Records
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Record Categories -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-sm p-6 text-center hover:shadow-md transition-shadow cursor-pointer" data-category="census">
+                <div class="text-blue-600 text-4xl mb-4">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Census Records</h3>
+                <p class="text-gray-600 text-sm mb-4">British India Census (1871-1941)</p>
+                <p class="text-2xl font-bold text-blue-600">2.5M+</p>
+                <p class="text-sm text-gray-500">Records Available</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm p-6 text-center hover:shadow-md transition-shadow cursor-pointer" data-category="birth">
+                <div class="text-green-600 text-4xl mb-4">
+                    <i class="fas fa-baby"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Birth Records</h3>
+                <p class="text-gray-600 text-sm mb-4">Birth certificates & registrations</p>
+                <p class="text-2xl font-bold text-green-600">1.8M+</p>
+                <p class="text-sm text-gray-500">Records Available</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm p-6 text-center hover:shadow-md transition-shadow cursor-pointer" data-category="marriage">
+                <div class="text-purple-600 text-4xl mb-4">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Marriage Records</h3>
+                <p class="text-gray-600 text-sm mb-4">Marriage certificates & registers</p>
+                <p class="text-2xl font-bold text-purple-600">950K+</p>
+                <p class="text-sm text-gray-500">Records Available</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm p-6 text-center hover:shadow-md transition-shadow cursor-pointer" data-category="immigration">
+                <div class="text-orange-600 text-4xl mb-4">
+                    <i class="fas fa-ship"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Immigration Records</h3>
+                <p class="text-gray-600 text-sm mb-4">Migration & travel documents</p>
+                <p class="text-2xl font-bold text-orange-600">650K+</p>
+                <p class="text-sm text-gray-500">Records Available</p>
+            </div>
+        </div>
+
+        <!-- Search Results -->
+        <div id="searchResults" class="bg-white rounded-lg shadow-sm p-6 hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Search Results</h2>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-600">Sort by:</span>
+                    <select class="border border-gray-300 rounded-md px-3 py-1 text-sm">
+                        <option>Relevance</option>
+                        <option>Date (Newest)</option>
+                        <option>Date (Oldest)</option>
+                        <option>Name (A-Z)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="resultsContainer" class="space-y-4">
+                <!-- Results will be populated here -->
+            </div>
+        </div>
+
+        <!-- Featured Records -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Featured Historical Records</h2>
+            <div class="space-y-4">
+                <div class="record-card bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Census 1901</span>
+                                <span class="text-sm text-gray-500">Delhi, British India</span>
+                            </div>
+                            <h3 class="font-semibold text-lg text-gray-900">Kumar Family - 1901 Census</h3>
+                            <p class="text-gray-600 text-sm mb-2">Head of household: Ram Kumar, Age 45, Occupation: Merchant</p>
+                            <p class="text-gray-500 text-xs">Household members: 6 | Address: Chandni Chowk, Delhi</p>
+                        </div>
+                        <div class="text-right">
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">View Record</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="record-card bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Birth Certificate</span>
+                                <span class="text-sm text-gray-500">Mumbai, Maharashtra</span>
+                            </div>
+                            <h3 class="font-semibold text-lg text-gray-900">Priya Sharma - Birth Record</h3>
+                            <p class="text-gray-600 text-sm mb-2">Born: March 15, 1965 | Parents: Suresh & Meera Sharma</p>
+                            <p class="text-gray-500 text-xs">Registration No: BMC/1965/03/1547 | Hospital: King Edward Memorial</p>
+                        </div>
+                        <div class="text-right">
+                            <button class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm">View Record</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="record-card bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Marriage Certificate</span>
+                                <span class="text-sm text-gray-500">Chennai, Tamil Nadu</span>
+                            </div>
+                            <h3 class="font-semibold text-lg text-gray-900">Rajesh & Lakshmi Wedding</h3>
+                            <p class="text-gray-600 text-sm mb-2">Marriage Date: June 12, 1985 | Temple: Kapaleeshwarar Temple</p>
+                            <p class="text-gray-500 text-xs">Witnesses: 4 | Registration: TN/CHN/1985/06/892</p>
+                        </div>
+                        <div class="text-right">
+                            <button class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-sm">View Record</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="record-card bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded">Immigration</span>
+                                <span class="text-sm text-gray-500">Port of Bombay</span>
+                            </div>
+                            <h3 class="font-semibold text-lg text-gray-900">Patel Family Migration</h3>
+                            <p class="text-gray-600 text-sm mb-2">Ship: SS Victoria | Departure: January 8, 1920 | Destination: Fiji</p>
+                            <p class="text-gray-500 text-xs">Passengers: 5 | Contract Labor | Document: IND/BOM/1920/001234</p>
+                        </div>
+                        <div class="text-right">
+                            <button class="bg-orange-600 hover:bg-orange-700 text-white px-3 py-1 rounded text-sm">View Record</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Record Detail Modal -->
+    <div id="recordModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 w-full max-w-2xl mx-4 max-h-96 overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-gray-900">Record Details</h2>
+                <button id="closeRecordModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="recordContent">
+                <!-- Record details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search form functionality
+            const searchForm = document.getElementById('recordSearchForm');
+            const searchResults = document.getElementById('searchResults');
+            const resultsContainer = document.getElementById('resultsContainer');
+
+            searchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                performSearch();
+            });
+
+            function performSearch() {
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                const location = document.getElementById('location').value;
+                const recordType = document.getElementById('recordType').value;
+                const yearFrom = document.getElementById('yearFrom').value;
+                const yearTo = document.getElementById('yearTo').value;
+
+                // Show loading state
+                searchResults.classList.remove('hidden');
+                resultsContainer.innerHTML = '<div class="text-center py-8"><i class="fas fa-spinner fa-spin text-2xl text-gray-400"></i><p class="text-gray-600 mt-2">Searching records...</p></div>';
+
+                // Simulate search delay
+                setTimeout(() => {
+                    const mockResults = generateMockResults(firstName, lastName, location, recordType);
+                    displayResults(mockResults);
+                }, 1500);
+            }
+
+            function generateMockResults(firstName, lastName, location, recordType) {
+                const results = [];
+                const types = recordType ? [recordType] : ['census', 'birth', 'marriage', 'death', 'immigration'];
+                const locations = location ? [location] : ['Delhi', 'Mumbai', 'Chennai', 'Kolkata', 'Bangalore'];
+                
+                for (let i = 0; i < 8; i++) {
+                    const type = types[Math.floor(Math.random() * types.length)];
+                    const loc = locations[Math.floor(Math.random() * locations.length)];
+                    const year = 1900 + Math.floor(Math.random() * 100);
+                    
+                    results.push({
+                        id: i + 1,
+                        type: type,
+                        name: `${firstName || 'Sample'} ${lastName || 'Person'}`,
+                        location: loc,
+                        year: year,
+                        details: getRecordDetails(type, year, loc)
+                    });
+                }
+                return results;
+            }
+
+            function getRecordDetails(type, year, location) {
+                const details = {
+                    census: `Census record from ${year} showing household information in ${location}`,
+                    birth: `Birth certificate issued in ${year} at ${location}`,
+                    marriage: `Marriage certificate from ${year} ceremony in ${location}`,
+                    death: `Death certificate registered in ${year} at ${location}`,
+                    immigration: `Immigration document from ${year} processed at ${location}`
+                };
+                return details[type] || 'Historical record details';
+            }
+
+            function displayResults(results) {
+                resultsContainer.innerHTML = `
+                    <div class="mb-4 text-sm text-gray-600">
+                        Found ${results.length} records matching your search criteria
+                    </div>
+                    ${results.map(result => `
+                        <div class="record-card bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer" data-record-id="${result.id}">
+                            <div class="flex items-start justify-between">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded capitalize">${result.type}</span>
+                                        <span class="text-sm text-gray-500">${result.location}</span>
+                                        <span class="text-sm text-gray-500">${result.year}</span>
+                                    </div>
+                                    <h3 class="font-semibold text-lg text-gray-900">${result.name}</h3>
+                                    <p class="text-gray-600 text-sm mb-2">${result.details}</p>
+                                    <p class="text-gray-500 text-xs">Record ID: ANC-${result.type.toUpperCase()}-${result.year}-${String(result.id).padStart(4, '0')}</p>
+                                </div>
+                                <div class="text-right">
+                                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm view-record-btn">View Record</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                `;
+
+                // Add click handlers to view record buttons
+                document.querySelectorAll('.view-record-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const recordCard = e.target.closest('[data-record-id]');
+                        const recordId = recordCard.dataset.recordId;
+                        showRecordDetails(results.find(r => r.id == recordId));
+                    });
+                });
+            }
+
+            // Category click handlers
+            document.querySelectorAll('[data-category]').forEach(card => {
+                card.addEventListener('click', () => {
+                    const category = card.dataset.category;
+                    document.getElementById('recordType').value = category;
+                    performSearch();
+                });
+            });
+
+            // Record modal functionality
+            const recordModal = document.getElementById('recordModal');
+            const closeRecordModal = document.getElementById('closeRecordModal');
+            const recordContent = document.getElementById('recordContent');
+
+            closeRecordModal.addEventListener('click', () => {
+                recordModal.classList.add('hidden');
+            });
+
+            function showRecordDetails(record) {
+                recordContent.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="border-b pb-4">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded capitalize">${record.type}</span>
+                                <span class="text-sm text-gray-500">${record.location}</span>
+                                <span class="text-sm text-gray-500">${record.year}</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">${record.name}</h3>
+                            <p class="text-gray-600">${record.details}</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Record Information</h4>
+                                <p><strong>Type:</strong> ${record.type.charAt(0).toUpperCase() + record.type.slice(1)}</p>
+                                <p><strong>Year:</strong> ${record.year}</p>
+                                <p><strong>Location:</strong> ${record.location}</p>
+                                <p><strong>Record ID:</strong> ANC-${record.type.toUpperCase()}-${record.year}-${String(record.id).padStart(4, '0')}</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Actions</h4>
+                                <div class="space-y-2">
+                                    <button class="w-full bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded text-sm">
+                                        <i class="fas fa-plus mr-2"></i>Add to Family Tree
+                                    </button>
+                                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded text-sm">
+                                        <i class="fas fa-download mr-2"></i>Download Record
+                                    </button>
+                                    <button class="w-full bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded text-sm">
+                                        <i class="fas fa-share mr-2"></i>Share with Family
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                recordModal.classList.remove('hidden');
+            }
+
+            // Featured records click handlers
+            document.querySelectorAll('.record-card button').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const recordCard = e.target.closest('.record-card');
+                    const title = recordCard.querySelector('h3').textContent;
+                    
+                    // Create mock record object
+                    const mockRecord = {
+                        id: Math.floor(Math.random() * 1000),
+                        type: 'featured',
+                        name: title,
+                        location: 'India',
+                        year: 2000,
+                        details: 'This is a featured historical record from our collection.'
+                    };
+                    
+                    showRecordDetails(mockRecord);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

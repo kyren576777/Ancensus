@@ -1,0 +1,62 @@
+[
+  {
+    "test_name": "Health Check",
+    "success": false,
+    "details": "Connection error: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002710B507770>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+    "timestamp": 1754312189.8694909
+  },
+  {
+    "test_name": "Ancestry Prediction",
+    "success": false,
+    "details": "Error: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: /api/ml/ancestry/predict (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002710B4F7610>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+    "timestamp": 1754312193.9691513
+  },
+  {
+    "test_name": "DNA Analysis",
+    "success": false,
+    "details": "Error: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: /api/ml/dna/analyze (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002710B4F7ED0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+    "timestamp": 1754312198.082449
+  },
+  {
+    "test_name": "DNA Matching",
+    "success": false,
+    "details": "Error: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: /api/ml/dna/match (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002710B4DB490>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+    "timestamp": 1754312202.1664956
+  },
+  {
+    "test_name": "NLP Document Processing",
+    "success": false,
+    "details": "Error: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: /api/ml/nlp/process-document (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002710B4DAD70>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+    "timestamp": 1754312206.230474
+  },
+  {
+    "test_name": "Name Analysis",
+    "success": false,
+    "details": "Error: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: /api/ml/names/analyze (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002710B59A9F0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+    "timestamp": 1754312210.3017704
+  },
+  {
+    "test_name": "Location Analysis",
+    "success": false,
+    "details": "Error: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: /api/ml/locations/analyze (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002710B5B6030>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+    "timestamp": 1754312214.3756068
+  },
+  {
+    "test_name": "Relationship Recommendation",
+    "success": false,
+    "details": "Error: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: /api/ml/relationships/recommend (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002710B5B68B0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))",
+    "timestamp": 1754312218.449186
+  },
+  {
+    "test_name": "Error Handling - Empty Data",
+    "success": true,
+    "details": "Correctly rejected empty data",
+    "timestamp": 1754312221.5163074
+  },
+  {
+    "test_name": "Error Handling - Invalid Endpoint",
+    "success": true,
+    "details": "Correctly returned 404 for invalid endpoint",
+    "timestamp": 1754312223.5553734
+  }
+]

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Ancensus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-red-900 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-1">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1862a033-89a4-49e4-a93a-7d46419d08ca.png" alt="Ancensus logo" class="h-12 w-auto">
+                <span class="text-2xl font-bold text-white">Ancensus Admin</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="Ancensus0.1.html" class="text-white hover:text-red-200">← Back to Main Site</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Login Form -->
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <div class="text-center">
+                <div class="mx-auto h-16 w-16 bg-red-100 rounded-full flex items-center justify-center mb-4">
+                    <i class="fas fa-shield-alt text-2xl text-red-600"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold text-white">
+                    Administrator Access
+                </h2>
+                <p class="mt-2 text-sm text-red-100">
+                    Secure login for system administrators
+                </p>
+            </div>
+            
+            <form class="mt-8 space-y-6 bg-white p-8 rounded-lg shadow-xl" id="adminLoginForm">
+                <div class="space-y-4">
+                    <div>
+                        <label for="admin-username" class="block text-sm font-medium text-gray-700">Administrator Username</label>
+                        <div class="mt-1 relative">
+                            <input id="admin-username" name="username" type="text" required 
+                                   class="appearance-none relative block w-full px-3 py-2 pl-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" 
+                                   placeholder="Enter admin username">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center">
+                                <i class="fas fa-user text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="admin-password" class="block text-sm font-medium text-gray-700">Administrator Password</label>
+                        <div class="mt-1 relative">
+                            <input id="admin-password" name="password" type="password" required 
+                                   class="appearance-none relative block w-full px-3 py-2 pl-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" 
+                                   placeholder="Enter admin password">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center">
+                                <i class="fas fa-lock text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="admin-2fa" class="block text-sm font-medium text-gray-700">Two-Factor Authentication Code</label>
+                        <div class="mt-1 relative">
+                            <input id="admin-2fa" name="twofa" type="text" maxlength="6" 
+                                   class="appearance-none relative block w-full px-3 py-2 pl-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" 
+                                   placeholder="Enter 6-digit code">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center">
+                                <i class="fas fa-mobile-alt text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input id="remember-admin" name="remember" type="checkbox" class="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded">
+                        <label for="remember-admin" class="ml-2 block text-sm text-gray-900">
+                            Remember this device
+                        </label>
+                    </div>
+
+                    <div class="text-sm">
+                        <a href="#" class="font-medium text-red-600 hover:text-red-500">
+                            Request access?
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                        <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                            <i class="fas fa-shield-alt text-red-500 group-hover:text-red-400"></i>
+                        </span>
+                        Access Admin Dashboard
+                    </button>
+                </div>
+
+                <!-- Security Notice -->
+                <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-md">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-exclamation-triangle text-yellow-400"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-yellow-800">Security Notice</h3>
+                            <div class="mt-2 text-sm text-yellow-700">
+                                <p>This is a secure administrative area. All access attempts are logged and monitored. Unauthorized access is strictly prohibited.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Demo Credentials -->
+            <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-md">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-info-circle text-blue-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-blue-800">Demo Credentials</h3>
+                        <div class="mt-2 text-sm text-blue-700">
+                            <p><strong>Username:</strong> admin</p>
+                            <p><strong>Password:</strong> admin123</p>
+                            <p><strong>2FA Code:</strong> 123456</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            const twofa = document.getElementById('admin-2fa').value;
+            
+            // Demo authentication (in real app, this would be server-side)
+            if (username === 'admin' && password === 'admin123' && twofa === '123456') {
+                // Set admin session
+                localStorage.setItem('ancensus_admin', JSON.stringify({
+                    username: username,
+                    role: 'administrator',
+                    loginTime: new Date().toISOString(),
+                    permissions: ['read', 'write', 'export', 'delete']
+                }));
+                
+                alert('Admin authentication successful!\n\nAccess granted to:\n• User database management\n• Data export capabilities\n• System analytics\n• Administrative controls\n\nRedirecting to admin dashboard...');
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                alert('Authentication failed!\n\nPlease check your credentials:\n• Username: admin\n• Password: admin123\n• 2FA Code: 123456\n\nAll access attempts are logged for security.');
+            }
+        });
+
+        // Auto-fill demo credentials for testing
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click handler to demo credentials
+            document.querySelector('.bg-blue-50').addEventListener('click', function() {
+                document.getElementById('admin-username').value = 'admin';
+                document.getElementById('admin-password').value = 'admin123';
+                document.getElementById('admin-2fa').value = '123456';
+            });
+        });
+    </script>
+</body>
+</html>
